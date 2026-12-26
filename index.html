@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Everchanging">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+    <link rel="apple-touch-icon" href="assets/icon-180.png">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Everchanging</title>
+</head>
+<body>
+    <canvas id="stage" aria-label="Papel de parede animado Everchanging"></canvas>
+
+    <!-- Local time and weather forecast, over the wallpaper (js/hud.js) -->
+    <div id="hud"></div>
+
+    <div id="loading" role="status">
+        <div class="loading-bar"><div id="loading-fill"></div></div>
+        <p id="loading-text">Carregando…</p>
+    </div>
+
+    <!-- Hidden scene menu: press X (or tap the top right corner three times) -->
+    <aside id="menu" hidden aria-label="Menu de cenas">
+        <form id="menu-form">
+            <header>
+                <h1>Everchanging</h1>
+                <button type="button" id="close-button" aria-label="Fechar menu (X)">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+            </header>
+            <p id="status" aria-live="polite"></p>
+
+            <fieldset>
+                <legend>Animação</legend>
+                <div class="options" id="scene-options"></div>
+                <label class="row check">
+                    <input type="checkbox" id="special-day">
+                    <span>Dia especial: quantidade máxima<small>Borboletas, dentes-de-leão, olhos, vaga-lumes, fogos, folhas, chuva e neve</small></span>
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Cenário</legend>
+                <div class="options" id="foreground-options"></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Período do dia</legend>
+                <div class="options" id="time-options"></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Data e hora</legend>
+                <label class="row">
+                    <input type="radio" name="clock" value="real" checked>
+                    <span>Agora (relógio do aparelho)</span>
+                </label>
+                <label class="row">
+                    <input type="radio" name="clock" value="simulated">
+                    <span>Simular</span>
+                </label>
+                <div class="row fields">
+                    <label>Dia <input id="sim-date" type="date"></label>
+                    <label>Hora <select id="sim-hour"></select></label>
+                </div>
+                <div class="options" id="presets"></div>
+            </fieldset>
+
+            <fieldset id="display-settings">
+                <legend>Tela</legend>
+                <label><input type="checkbox" id="fill-screen"> Ocupar a tela inteira (desmarcado: formato retrato do tema)</label>
+                <p class="hint">Posição da planta (com a tela inteira)</p>
+                <div class="options" id="plant-options"></div>
+                <label><input type="checkbox" id="sharp-plant"> Planta mais nítida (refeita na resolução da tela)</label>
+                <label><input type="checkbox" id="show-clock"> Mostrar a hora</label>
+                <label><input type="checkbox" id="show-weather"> Mostrar a previsão do tempo</label>
+                <p class="hint">Modo TV: hora e previsão maiores, para ver de longe</p>
+                <div class="options" id="tv-options"></div>
+                <p class="hint">Saudação acima da hora (automático: só no modo TV)</p>
+                <div class="options" id="greeting-options"></div>
+                <label class="field">Nome na saudação
+                    <input type="text" id="greeting-name" maxlength="30" autocomplete="off" placeholder="Patricia">
+                </label>
+                <label class="field">Proteção contra marcas na tela (burn-in): desloca tudo alguns pixels
+                    <select id="shift-minutes">
+                        <option value="0">Desligada</option>
+                        <option value="1">A cada 1 minuto</option>
+                        <option value="5">A cada 5 minutos</option>
+                        <option value="15">A cada 15 minutos</option>
+                    </select>
+                </label>
+                <label><input type="checkbox" id="real-weather"> Chover e nevar quando chove ou neva de verdade</label>
+                <label><input type="checkbox" id="real-sun"> Luz pelo nascer e pôr do sol reais</label>
+                <p class="hint">O local vem do endereço IP (get.geojs.io) e o tempo do Open-Meteo.</p>
+            </fieldset>
+
+            <div class="actions">
+                <button type="button" id="reset-button">Tudo automático</button>
+                <button type="button" id="fullscreen-button">Tela cheia (F)</button>
+            </div>
+
+            <fieldset>
+                <legend>Endereço com estas escolhas</legend>
+                <p class="hint">Para colar em outro aparelho ou app (TV, Plash): abre já com tudo o que está escolhido aqui.</p>
+                <textarea id="settings-url" readonly rows="4" spellcheck="false" aria-label="Endereço com as escolhas atuais"></textarea>
+                <div class="actions">
+                    <button type="button" id="copy-url-button">Copiar endereço</button>
+                </div>
+            </fieldset>
+        </form>
+    </aside>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
